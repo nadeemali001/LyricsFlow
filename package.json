@@ -1,0 +1,85 @@
+{
+  "name": "lyricsflow",
+  "version": "1.0.0",
+  "description": "Sync lyrics with audio and export .LRC files",
+  "author": "nadeemali001",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "electron:dev": "concurrently \"next dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "build:web": "NEXT_PUBLIC_BUILD_TARGET=electron next build",
+    "build:mac": "npm run build:web && electron-builder --mac --arm64",
+    "build:mac:universal": "npm run build:web && electron-builder --mac --universal"
+  },
+  "dependencies": {
+    "next": "^16.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^9.2.1",
+    "electron": "^42.3.3",
+    "electron-builder": "^26.15.2",
+    "eslint": "^9.3.0",
+    "eslint-config-next": "^16.2.0",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.lyricsflow.app",
+    "productName": "LyricsFlow",
+    "copyright": "Copyright © 2025",
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "LyricsFlow",
+      "background": null,
+      "contents": [
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 190,
+          "type": "file"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "files": [
+      "out/**/*",
+      "electron/main.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true
+  }
+}
